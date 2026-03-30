@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial;
+    color: #fff;
+    overflow: hidden;
+    background: url('PUT_IMAGE_HERE') no-repeat center center/cover;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.container {
+    position: relative;
+    top: 30%;
+    z-index: 2;
+}
+
+h2 {
+    color: #d2a679;
+    animation: fadeIn 2s;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background-color: #5c3b28;
+    color: #fff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #8b5e3c;
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh); opacity: 0;}
+    50% {opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎵 موسيقى -->
+<audio autoplay loop>
+    <source src="PUT_MUSIC_HERE.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h2 id="question1">لماذا انتي جميلة حبيبتي؟ 😍</h2>
+
+    <div id="choices1">
+        <button onclick="nextQuestion()">لأنك عسل 🍯</button>
+        <button onclick="nextQuestion()">لأنك أجمل فتاة في العالم 🌍</button>
+    </div>
+
+    <div id="question2" class="hidden">
+        <h2>هل تحبيني؟ ❤️</h2>
+        <button onclick="answerYes()">نعم 😍</button>
+        <button onclick="answerNo()">لا 😏</button>
+    </div>
+
+    <div id="result" class="hidden"></div>
+</div>
+
+<script>
+function nextQuestion() {
+    document.getElementById("question1").style.display = "none";
+    document.getElementById("choices1").style.display = "none";
+    document.getElementById("question2").classList.remove("hidden");
+}
+
+function answerYes() {
+    document.getElementById("question2").style.display = "none";
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("result").innerHTML = `
+    <h2>💌 رسالة لك:</h2>
+    <p>
+    من أول يوم شفتك فيه، عرفـت بلي قلبي اختارك ❤️  
+    انتي موش غير جميلة... انتي راحة، أمان، وكلشي حلو في حياتي 🤎  
+    نحبك أكثر مما تتخيلي، ونتمنى نكون سبب ابتسامتك ديما 😍  
+    </p>
+    `;
+}
+
+function answerNo() {
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("result").innerHTML = "😏 مستحيل... جربي مرة أخرى 😂";
+}
+
+/* قلوب */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
